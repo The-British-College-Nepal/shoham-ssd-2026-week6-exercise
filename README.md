@@ -3,31 +3,25 @@
 **The British College (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (Issue #1 Active)
+Progress: [████████████░░░░░░] Step 2 of 3 (Issue #2 Active)
 ```
 
 ---
 
-## 🎯 Current Assignment: Check Your GitHub Issues Tab!
+## 🎉 Task 1 Closed! New Ticket Opened in Issues!
 
-Your first engineering ticket (**`[Task 1] Implement NameManager (List & Safe Iterator Removal)`**) has been opened in your repository's **[Issues](../../issues)** tab!
+Great job implementing `NameManager` and safe `Iterator` removal! GitHub Actions has closed Task 1 and opened **`[Task 2] Implement Two-Stack NumberSorter`** in your **[Issues](../../issues)** tab.
 
-### Your Workflow for Task 1:
-1. Open the **[Issues](../../issues)** tab and read **Task 1** carefully.
-2. Create a feature branch referencing the issue:
+### Your Workflow for Task 2:
+1. Sync your local `main` branch and create a new feature branch:
    ```bash
-   git checkout -b fix/issue-1-name-manager
+   git checkout main
+   git pull origin main
+   git checkout -b fix/issue-2-number-sorter
    ```
-3. Implement [`src/main/java/collections/NameManager.java`](src/main/java/collections/NameManager.java) and verify locally:
+2. Open the **[Issues](../../issues)** tab and read **Task 2**.
+3. Implement [`src/main/java/collections/NumberSorter.java`](src/main/java/collections/NumberSorter.java) and test locally:
    ```bash
-   mvn test -Dtest=Step1NameManagerTest
+   mvn test -Dtest=Step1NameManagerTest,Step2NumberSorterTest
    ```
-4. Commit with `Closes #1` and push your branch:
-   ```bash
-   git add src/main/java/collections/NameManager.java
-   git commit -m "feat: implement NameManager list and iterator removal (Closes #1)"
-   git push -u origin fix/issue-1-name-manager
-   ```
-   *GitHub Actions will run `Step1NameManagerTest` and comment test feedback directly on your Issue!*
-5. Open a **Pull Request** to `main` on GitHub and merge it (or merge locally into `main` and push `main`).
-6. Once merged to `main`, GitHub Actions will **automatically close Task 1** and **open Task 2**!
+4. Commit, push your branch, and merge into `main` (via Pull Request or local merge) to close Task 2 and unlock **Task 3**!
