@@ -1,3 +1,4 @@
+
 package collections;
 
 import java.util.Stack;
@@ -21,15 +22,39 @@ public class NumberSorter {
      *                  or descending (false) order.
      */
     public void sort(int[] numbers, boolean ascending) {
-        // TODO (Issue #2):
+        Stack<Integer> srcStack = new Stack<>();
+        Stack<Integer> destStack = new Stack<>();
+
         // 1. Push all elements of 'numbers' onto srcStack.
+        for (int number : numbers) {
+            srcStack.push(number);
+        }
+
         // 2. While srcStack is not empty:
-        //    - Pop 'next' from srcStack.
-        //    - While destStack is not empty and its top element is out of order
-        //      (destStack.peek() > next for ascending, or destStack.peek() < next for descending),
-        //      pop from destStack and push back onto srcStack.
-        //    - Push 'next' onto destStack.
+        while (!srcStack.isEmpty()) {
+            int next = srcStack.pop();
+
+            while (!destStack.isEmpty()
+                    && ((ascending && destStack.peek() > next)
+                    || (!ascending && destStack.peek() < next))) {
+                srcStack.push(destStack.pop());
+            }
+
+            destStack.push(next);
+        }
+
         // 3. Print "Sorted: " followed by each number in destStack separated by spaces, then newline.
-        System.out.println("Sorted: ");
+        System.out.print("Sorted: ");
+
+        boolean first = true;
+        for (int number : destStack) {
+            if (!first) {
+                System.out.print(" ");
+            }
+            System.out.print(number);
+            first = false;
+        }
+
+        System.out.println();
     }
 }
